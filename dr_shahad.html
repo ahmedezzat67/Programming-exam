@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة المهندسة شهد | مراجعة العمالقة</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Cairo:wght@600;900&display=swap');
+        :root { --neon: #ff0077; --purple: #4400ff; --gold: #ffd700; --bg: #050505; }
+        body { background: var(--bg); color: white; font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; }
+        
+        .container { max-width: 1000px; margin: auto; background: rgba(255,255,255,0.02); backdrop-filter: blur(25px); border: 1px solid rgba(255,0,119,0.1); border-radius: 40px; padding: 40px; box-shadow: 0 0 50px #000; }
+        
+        .motivation-box {
+            background: linear-gradient(135deg, rgba(68, 0, 255, 0.1), rgba(255, 0, 119, 0.1));
+            border: 2px solid var(--neon); border-radius: 20px; padding: 30px; margin-bottom: 40px; text-align: right;
+            line-height: 1.8;
+        }
+        .motivation-box h2 { color: var(--gold); margin-top: 0; }
+
+        h1 { 
+            font-family: 'Orbitron', sans-serif; text-align: center; font-size: 2.5rem; 
+            background: linear-gradient(90deg, #fff, var(--neon));
+            background-clip: text; -webkit-background-clip: text; color: transparent;
+            margin-bottom: 30px;
+        }
+
+        .question-card { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 25px; margin-bottom: 30px; border-right: 5px solid var(--purple); }
+        .code-snippet { background: #000; color: #ff0077; padding: 15px; border-radius: 10px; font-family: monospace; direction: ltr; text-align: left; margin: 15px 0; border: 1px solid #333; white-space: pre-wrap; }
+        .text-input { width: 100%; padding: 15px; background: #000; border: 1px solid var(--neon); color: var(--gold); border-radius: 10px; direction: ltr; font-family: monospace; }
+        .option { background: rgba(255,255,255,0.06); padding: 15px; margin: 10px 0; border-radius: 12px; cursor: pointer; transition: 0.3s; text-align: right; border: 1px solid transparent; }
+        .option:hover { border-color: var(--neon); background: rgba(255, 0, 119, 0.1); }
+        .option.selected { background: var(--neon); color: #fff; font-weight: bold; }
+        .btn-submit { width: 100%; padding: 25px; background: linear-gradient(45deg, var(--purple), var(--neon)); border: none; border-radius: 20px; color: white; font-size: 1.5rem; font-weight: 900; cursor: pointer; margin-top: 20px; }
+        
+        .admin-box { margin-top: 50px; padding: 30px; border: 2px solid var(--gold); border-radius: 30px; text-align: center; }
+        #report-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; color: black; display: none; text-align: center; }
+        #report-table th, #report-table td { border: 1px solid #ddd; padding: 10px; }
+        .wrong-row { background-color: #ffcccc; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="motivation-box">
+       <h2>رسالة من أخوكِ الكبير أحمد إلى الدكتورة شهد 🩺💎</h2>
+    <p>
+        يا شهد،يا بنت خالي اللي بتشرف بيها.. أنا عايزك قبل ما تبدأي أي حاجة، تعرفي إن مكانتك عندي كبيرة جداً. أنا مش بس فخور بذكائك، أنا فخور بيكي كإنسانة <b>دماغها بتوزن بلد</b> ومن أذكى الناس اللي شفتهم.
+        <br><br>
+        البرمجة اللي بتتعلميها دي هي اللي هتخليكي "دكتورة متميزة" ومختلفة عن أي حد، لأنها بتبني المنطق والذكاء. 
+        <br><br>
+        <b>نصيحتي ليكي يا دكتورة المستقبل في امتحان الـ 70 سؤال:</b>
+        1. <b>ابدأي بالسهل:</b> عشان تجمعي ثقة في نفسك، والـ 70 سؤال هيخلصوا في ثانية قدام شطارتك.
+        2. <b>الهدوء ثم الهدوء:</b> لو الكود "عصلج"، سيبي السؤال وارجعي له بابتسامة، أنتي أختي يعني العبقرية في دمك والحل هيجيلك لوحده.
+        3. <b>دقة الجراحين:</b> وانتي بتكتبي الكود، خليكي دقيقة زي ما هتكوني دقيقة في عملياتك بإذن الله، فكري في المنطق قبل الكتابة.
+        <br><br>
+        أنا معاكي وفي ظهرك دايماً يا حبيبتي، ومستني أشوف إبداعك اللي متعود عليه.. انطلقي يا "دكتورة شهد" ووريني "منطق العيلة" هيعمل إيه! ❤️🚀
+    </p>
+    </div>
+
+    <h1>ENG. SHAHD - CORE SYSTEM</h1>
+
+    <div id="quiz-flow"></div>
+
+    <button class="btn-submit" onclick="processExam()">تسجيل الإجابات وإرسال التقرير</button>
+
+    <div class="admin-box">
+        <h2 style="color: var(--gold);">لوحة تحكم الباشمهندس أحمد</h2>
+        <button onclick="viewFullReport()" style="background:var(--gold); padding:10px 20px; border:none; cursor:pointer; font-weight:900; border-radius:10px;">تحليل أخطاء المهندسة شهد</button>
+        <table id="report-table">
+            <thead>
+                <tr><th>س</th><th>السؤال</th><th>إجابة شهد</th><th>الإجابة الصحيحة</th></tr>
+            </thead>
+            <tbody id="report-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function h(str) { return str.replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    const bank = [
+        // --- 45 JS Questions (Shahd's Special Mix) ---
+        { type: "write", q: "تحدي التوفاس: إذا كان x=1 اطبع 'Monitor' ولو x=2 اطبع 'Keyboard'. اكتب السطر الشرطي لو x=3 اطبع 'Box of donuts'.", code: "if (x === 1) {\n  console.log('Monitor');\n} else if (x === 2) {\n  console.log('Keyboard');\n}\n// السطر الثالث هنا", correct: "else if (x === 3) { console.log('Box of donuts'); }" },
+        { type: "write", q: "اكتبي تعليقاً برمجياً يقول: 'Engineering logic initialized'.", correct: "// Engineering logic initialized" },
+        { type: "write", q: "اطبع 'Order total is 450 coins' بحيث يتم حساب الرقم 450 كجمع (250 + 200).", correct: "console.log('Order total is ' + (250 + 200) + ' coins');" },
+        { type: "write", q: "عرفي المتغير num بـ 4، ثم أسندي له قيمته الحالية مضروبة في 3، واطبعيه.", correct: "let num = 4; num = num * 3; console.log(num);" },
+        { type: "write", q: "أعلني عن متغير physics وأسند له 100. لو ساوى 100 اطبعي 'Full Mark Award'.", correct: "let physics = 100; if(physics == 100){ console.log('Full Mark Award'); }" },
+        { type: "choice", q: "ماذا يطبع الكود؟ let z = 10; console.log(z == 5);", opts: ["true", "false", "Error"], ans: 1 },
+        { type: "write", q: "إذا كان score أكبر من 50 اطبع 'Pass' وإلا اطبع 'Fail'.", correct: "if(score > 50){ console.log('Pass'); } else { console.log('Fail'); }" },
+        { type: "write", q: "لو x=100 اطبع 'Diamond'، لو x >= 90 اطبع 'Gold'، وإلا اطبع 'Iron'.", correct: "if(x == 100){ console.log('Diamond'); } else if(x >= 90){ console.log('Gold'); } else { console.log('Iron'); }" },
+        { type: "write", q: "لو السن 18 والعدد 5. لو السن >= 18 والعدد >= 5 اطبع 'VIP Entry'.", code: "let age=18; let count=5;", correct: "if(age >= 18 && count >= 5){ console.log('VIP Entry'); }" },
+        { type: "write", q: "لو الاسم 'Shahd' أو 'Teacher' اطبع 'Welcome'.", correct: "if(name == 'Shahd' || name == 'Teacher'){ console.log('Welcome'); }" },
+        { type: "write", q: "اطبع 'Hello World' خمس مرات باستخدام حلقة for في 3 أسطر.", correct: "for(let i=1; i<=5; i++){\n  console.log('Hello World');\n}" },
+        { type: "write", q: "اطبع 'Coding' مرتين باستخدام حلقة for.", correct: "for(let i=1; i<=2; i++){\n  console.log('Coding');\n}" },
+        { type: "write", q: "قربي 9.9 لأكبر رقم صحيح باستخدام Math.", correct: "console.log(Math.ceil(9.9));" },
+        { type: "write", q: "استخدمي Math.max لإيجاد الأكبر بين 10, 50, 100 واطبعيه.", correct: "console.log(Math.max(10, 50, 100));" },
+        { type: "write", q: "استخدمي Math.min لإيجاد الأصغر بين 1 و 0 واطبعيه.", correct: "console.log(Math.min(1, 0));" },
+        { type: "write", q: "اكتبي كود يولد رقم عشوائي ويطبع تقريبه (Math.round).", correct: "console.log(Math.round(Math.random()));" },
+        { type: "write", q: "أنشئي دالة 'calcSum' تأخذ a, b وترجع مجموعهما. ناديها بـ 5, 5 واطبعي الناتج.", correct: "function calcSum(a,b){ return a+b; } console.log(calcSum(5,5));" },
+        { type: "choice", q: "ما ناتج typeof 777؟", opts: ["string", "number", "boolean"], ans: 1 },
+        { type: "choice", q: "ما ناتج typeof 'Shahd'؟", opts: ["string", "object", "text"], ans: 0 },
+        { type: "choice", q: "ما نتيجة المقارنة (10 === '10')؟", opts: ["true", "false"], ans: 1 },
+        { type: "choice", q: "ماذا يطبع Number('50')؟", opts: ["'50'", "50", "NaN"], ans: 1 },
+        { type: "choice", q: "ماذا يطبع String(100)؟", opts: ["100", "'100'"], ans: 1 },
+        { type: "write", q: "عرفي مصفوفة 'cities' بالقيم: Cairo, Giza واطبعي العنصر الأول.", correct: "let cities = ['Cairo', 'Giza']; console.log(cities[0]);" },
+        { type: "write", q: "احسبي متوسط 2 قيم في مصفوفة 'v' واطبعي الناتج.", correct: "let avg = (v[0] + v[1]) / 2; console.log(avg);" },
+        { type: "write", q: "اطبعي طول مصفوفة اسمها 'data'.", correct: "console.log(data.length);" },
+        { type: "choice", q: "هل المصفوفة تبدأ من 0؟", opts: ["صح", "غلط"], ans: 0 },
+        { type: "choice", q: "المتغير const..؟", opts: ["ثابت", "متغير"], ans: 0 },
+        { type: "choice", q: "ناتج ('10' - 5)؟", opts: ["5", "105"], ans: 0 },
+        { type: "choice", q: "معامل AND هو؟", opts: ["||", "&&"], ans: 1 },
+        { type: "choice", q: "ناتج (false || true)؟", opts: ["true", "false"], ans: 0 },
+        { type: "write", q: "كود يطلب الاسم بـ Prompt.", correct: "prompt('Enter Name');" },
+        { type: "choice", q: "Math.floor(3.9) تعطي؟", opts: ["4", "3"], ans: 1 },
+        { type: "choice", q: "نوع بيانات {} هو؟", opts: ["array", "object"], ans: 1 },
+        { type: "write", q: "for لوب تبدأ من 1 لـ 3.", correct: "for(let i=1; i<=3; i++)" },
+        { type: "choice", q: "دالة تحويل لنص؟", opts: ["String()", "Number()"], ans: 0 },
+        { type: "choice", q: "alert() ترجع؟", opts: ["undefined", "true"], ans: 0 },
+        { type: "choice", q: "ناتج !true؟", opts: ["true", "false"], ans: 1 },
+        { type: "write", q: "حذف أخر عنصر بالمصفوفة a.", correct: "a.pop();" },
+        { type: "choice", q: "معنى NaN؟", opts: ["رقم غلط", "نص"], ans: 0 },
+        { type: "write", q: "console.____('Hi');", correct: "log" },
+        { type: "write", q: "اضافة عنصر 'End' للمصفوفة.", correct: "a.push('End');" },
+        { type: "choice", q: "نوع true؟", opts: ["boolean", "number"], ans: 0 },
+        { type: "choice", q: "هل 5 != 5؟", opts: ["صح", "غلط"], ans: 1 },
+        { type: "write", q: "دالة مربعة x*x.", correct: "function sq(x){return x*x;}" },
+        { type: "choice", q: "أول عنصر مصفوفة؟", opts: ["index 0", "index 1"], ans: 0 },
+
+        // --- 25 HTML & CSS Questions ---
+        { type: "write", q: "HTML لعنوان H1 'Shahd Gate'.", correct: "<h1>Shahd Gate</h1>" },
+        { type: "write", q: "HTML لفقرة تحتها خط.", correct: "<p><u>Text</u></p>" },
+        { type: "write", q: "قائمة مرتبة ol فيها عنصر واحد.", correct: "<ol><li>Item</li></ol>" },
+        { type: "write", q: "عرض صورة 'pic.png'.", correct: "<img src='pic.png'>" },
+        { type: "write", q: "صورة بـ alt 'Engineering'.", correct: "<img src='a.jpg' alt='Engineering'>" },
+        { type: "choice", q: "تاج الرابط؟", opts: [h("<a>"), h("<b>")], ans: 0 },
+        { type: "choice", q: "target='_blank'؟", opts: ["تبويب جديد", "نفس الصفحة"], ans: 0 },
+        { type: "choice", q: "تاج HR؟", opts: ["خط أفقي", "خط عمودي"], ans: 0 },
+        { type: "choice", q: "تعليق CSS؟", opts: ["/* */", "//"], ans: 0 },
+        { type: "choice", q: "تاج TR؟", opts: ["صف جدول", "عمود"], ans: 0 },
+        { type: "write", q: "CSS خلفية حمراء.", correct: "body{background:red;}" },
+        { type: "write", q: "CSS نص h1 أزرق.", correct: "h1{color:blue;}" },
+        { type: "write", q: "أعطي h2 كلاس 'title'.", correct: "<h2 class='title'></h2>" },
+        { type: "write", q: "تلوين كلاس 'title' بـ green.", correct: ".title{color:green;}" },
+        { type: "choice", q: "نوع الخط؟", opts: ["font-family", "font-weight"], ans: 0 },
+        { type: "choice", q: "المسافة الخارجية؟", opts: ["margin", "padding"], ans: 0 },
+        { type: "choice", q: "إطار العنصر؟", opts: ["border", "shadow"], ans: 0 },
+        { type: "choice", q: "حجم الخط؟", opts: ["font-size", "text-size"], ans: 0 },
+        { type: "choice", q: "وحدة px؟", opts: ["بيكسل", "نقطة"], ans: 0 },
+        { type: "choice", q: "محدد ID؟", opts: ["#", "."], ans: 0 },
+        { type: "write", q: "CSS عرض 100%.", correct: "width:100%;" },
+        { type: "choice", q: "عنوان الصفحة؟", opts: ["title", "h1"], ans: 0 },
+        { type: "choice", q: "تاج الخط العريض؟", opts: ["b", "i"], ans: 0 },
+        { type: "write", q: "HTML سطر جديد.", correct: "<br>" },
+        { type: "choice", q: "المسافة الداخلية؟", opts: ["padding", "margin"], ans: 0 }
+    ];
+
+    let userAnswers = new Array(bank.length).fill(null);
+
+    function render() {
+        const flow = document.getElementById('quiz-flow');
+        bank.forEach((item, i) => {
+            let html = `<div class="question-card"><div><b>تحدي ${i+1}:</b> ${item.q}</div>`;
+            if(item.code) html += `<div class="code-snippet">${h(item.code)}</div>`;
+            if(item.type === "choice") {
+                html += `<div>${item.opts.map((o, idx) => `<div class="option" onclick="select(${i}, ${idx}, this)">${o}</div>`).join('')}</div>`;
+            } else {
+                html += `<input type="text" class="text-input" placeholder="اكتبي الإجابة هنا..." oninput="userAnswers[${i}] = this.value">`;
+            }
+            html += `<div id="status-${i}" style="display:none; margin-top:10px; font-weight:bold;"></div></div>`;
+            flow.innerHTML += html;
+        });
+    }
+
+    function select(qIdx, oIdx, el) {
+        el.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+        el.classList.add('selected');
+        userAnswers[qIdx] = oIdx;
+    }
+
+    function processExam() {
+        bank.forEach((item, i) => {
+            const stat = document.getElementById(`status-${i}`);
+            stat.style.display = "block";
+            let correct = false;
+            if(item.type === "choice") { correct = (userAnswers[i] === item.ans); }
+            else { 
+                let u = (userAnswers[i] || "").toLowerCase().trim().replace(/\s+/g, '');
+                let c = item.correct.toLowerCase().trim().replace(/\s+/g, '');
+                if(u === c || u.includes(c)) correct = true;
+            }
+            stat.innerHTML = correct ? "✅ أحسنتي يا شهد، كود مهندسين." : "❌ فيه غلطة في المنطق.. راجعي المهندس أحمد.";
+            stat.style.color = correct ? "#ff0077" : "#ff4444";
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function viewFullReport() {
+        const p = prompt("باسورد الباشمهندس أحمد لتقرير شهد:");
+        if(p === "Ahmed2025") {
+            const table = document.getElementById('report-table');
+            const tbody = document.getElementById('report-body');
+            tbody.innerHTML = "";
+            bank.forEach((item, i) => {
+                let uAns = (item.type === "choice") ? (item.opts[userAnswers[i]] || "لم تجب") : (userAnswers[i] || "لم تجب");
+                let cAns = (item.type === "choice") ? item.opts[item.ans] : item.correct;
+                tbody.innerHTML += `<tr class="${uAns !== cAns ? 'wrong-row' : ''}"><td>${i+1}</td><td>${item.q}</td><td>${uAns}</td><td>${cAns}</td></tr>`;
+            });
+            table.style.display = "table";
+        } else { alert("غلط!"); }
+    }
+    render();
+</script>
+</body>
+</html>

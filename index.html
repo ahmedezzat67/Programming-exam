@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Gate v4.0 | بوابة النخبة</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Cairo:wght@700&display=swap");
+
+      :root {
+        --neon: #00f3ff;
+        --purple: #bc13fe;
+        --gold: #ffd700;
+        --bg: #000105;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        color: white;
+        font-family: "Cairo", sans-serif;
+        overflow: hidden;
+        cursor: none;
+      }
+
+      #cursor-scanner {
+        position: fixed;
+        width: 45px;
+        height: 45px;
+        border: 2px solid var(--neon);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 0 20px var(--neon);
+        transition: transform 0.1s ease-out;
+      }
+      #cursor-scanner::after {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+        box-shadow: 0 0 100px var(--gold);
+      }
+
+      /* الكانفاس الأساسي للنجوم والشبكة */
+      canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+      }
+
+      /* كانفاس الأرقام المتحركة */
+      #numberCanvas {
+        z-index: 2;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+
+      .ui-container {
+        position: relative;
+        z-index: 10;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 2500px;
+      }
+
+      .portal-card {
+        position: relative;
+        width: 480px;
+        padding: 60px 45px;
+        background: rgba(0, 8, 20, 0.6);
+        border: 2px solid rgba(0, 243, 255, 0.2);
+        border-radius: 50px;
+        backdrop-filter: blur(50px) saturate(180%);
+        box-shadow: 0 0 100px rgba(0, 0, 0, 1),
+          inset 0 0 40px rgba(0, 243, 255, 0.1);
+        transform-style: preserve-3d;
+        text-align: center;
+        transition: transform 0.1s ease-out;
+      }
+
+      .scan-line {
+        position: absolute;
+        width: 100%;
+        height: 10px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--neon),
+          transparent
+        );
+        top: 0;
+        left: 0;
+        opacity: 0.3;
+        animation: scanning 4s linear infinite;
+      }
+      @keyframes scanning {
+        0% {
+          top: 0%;
+        }
+        100% {
+          top: 100%;
+        }
+      }
+
+      h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem; 
+    letter-spacing: 15px; 
+    margin-bottom: 50px;
+    
+    /* الألوان المتدرجة */
+    background: linear-gradient(45deg, #fff, var(--neon), var(--purple));
+    
+    /* الخصائص المسؤولة عن قص اللون على النص - بالترتيب الصحيح */
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    
+    /* جعل النص شفافاً ليظهر التدرج من خلفه */
+    color: transparent;
+    -webkit-text-fill-color: transparent; 
+    
+    filter: drop-shadow(0 0 15px var(--neon));
+    transform: translateZ(60px);
+}
+
+      .field {
+        position: relative;
+        margin-bottom: 40px;
+        transform: translateZ(40px);
+      }
+      .field input {
+        width: 100%;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(0, 243, 255, 0.3);
+        border-radius: 15px;
+        color: #fff;
+        font-size: 1.2rem;
+        outline: none;
+        transition: 0.4s;
+        text-align: center;
+      }
+      .field input:focus {
+        border-color: var(--neon);
+        box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+        background: rgba(0, 243, 255, 0.08);
+      }
+      .field label {
+        position: absolute;
+        top: 22px;
+        right: 20px;
+        color: var(--neon);
+        opacity: 0.5;
+        pointer-events: none;
+        transition: 0.4s;
+      }
+      .field input:focus ~ label,
+      .field input:valid ~ label {
+        top: -25px;
+        right: 10px;
+        font-size: 0.8rem;
+        opacity: 1;
+        color: var(--gold);
+      }
+
+      .btn-access {
+        width: 100%;
+        padding: 22px;
+        background: transparent;
+        border: 2px solid var(--gold);
+        color: var(--gold);
+        font-family: "Orbitron", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 900;
+        letter-spacing: 6px;
+        border-radius: 15px;
+        cursor: pointer;
+        transition: 0.5s;
+        overflow: hidden;
+        transform: translateZ(50px);
+      }
+      .btn-access:hover {
+        background: var(--gold);
+        color: #000;
+        box-shadow: 0 0 60px var(--gold);
+        transform: translateZ(80px) scale(1.05);
+      }
+
+      .hud-info {
+        position: absolute;
+        font-family: "Orbitron", sans-serif;
+        font-size: 10px;
+        color: var(--neon);
+        opacity: 0.4;
+        pointer-events: none;
+      }
+
+      #flash {
+        position: fixed;
+        inset: 0;
+        background: white;
+        z-index: 10000;
+        display: none;
+        animation: flashEffect 1.2s forwards;
+      }
+      @keyframes flashEffect {
+        0% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="flash"></div>
+    <div id="cursor-scanner"></div>
+    <canvas id="visualCanvas"></canvas>
+    <canvas id="numberCanvas"></canvas>
+
+    <div class="ui-container">
+      <div class="hud-info" style="top: 5%; left: 5%" id="stream1"></div>
+      <div class="hud-info" style="bottom: 5%; right: 5%" id="stream2"></div>
+
+      <div class="portal-card" id="card">
+        <div class="scan-line"></div>
+        <h1>SYSTEM</h1>
+        <form id="ultimateForm">
+          <div class="field">
+            <input type="text" id="uid" required autocomplete="off" />
+            <label>IDENT_ID</label>
+          </div>
+          <div class="field">
+            <input type="password" id="pass" required />
+            <label>ACCESS_KEY</label>
+          </div>
+          <button type="submit" class="btn-access">INITIALIZE</button>
+        </form>
+        <div
+          id="error"
+          style="
+            color: red;
+            margin-top: 20px;
+            display: none;
+            font-weight: bold;
+            font-family: Orbitron;
+          "
+        >
+          ERROR: UNAUTHORIZED
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- الكود الأصلي للنجوم والشبكة ---
+      const canvas = document.getElementById("visualCanvas");
+      const ctx = canvas.getContext("2d");
+
+      // --- كود الأرقام المضاف ---
+      const nCanvas = document.getElementById("numberCanvas");
+      const nCtx = nCanvas.getContext("2d");
+
+      let stars = [];
+      let particles = [];
+      let mouse = { x: 0, y: 0 };
+      let speed = 2;
+
+      // إعدادات الأرقام
+      const digits = "0123456789";
+      const fontSize = 16;
+      let columns;
+      let drops = [];
+
+      function init() {
+        canvas.width = nCanvas.width = window.innerWidth;
+        canvas.height = nCanvas.height = window.innerHeight;
+
+        stars = [];
+        particles = [];
+        for (let i = 0; i < 200; i++) {
+          stars.push({
+            x: Math.random() * canvas.width - canvas.width / 2,
+            y: Math.random() * canvas.height - canvas.height / 2,
+            z: Math.random() * canvas.width,
+          });
+        }
+        for (let i = 0; i < 80; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 2,
+            vy: (Math.random() - 0.5) * 2,
+          });
+        }
+
+        // إعداد أعمدة الأرقام
+        columns = nCanvas.width / fontSize;
+        drops = [];
+        for (let i = 0; i < columns; i++) drops[i] = 1;
+      }
+
+      // دالة رسم الأرقام (تأثير مصفوفة الديجيتال)
+      function drawNumbers() {
+        nCtx.fillStyle = "rgba(0, 1, 5, 0.1)"; // مسح تدريجي لخلق تأثير الذيل
+        nCtx.fillRect(0, 0, nCanvas.width, nCanvas.height);
+
+        nCtx.fillStyle = "#00f3ff"; // لون الأرقام
+        nCtx.font = fontSize + "px Orbitron";
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = digits.charAt(Math.floor(Math.random() * digits.length));
+          nCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > nCanvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          // سرعة هبوط الأرقام تتأثر بمتغير speed الأصلي
+          drops[i] += speed / 2;
+        }
+      }
+
+      function draw() {
+        ctx.fillStyle = "#000105";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // 1. رسم الثقب الدودي
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        stars.forEach((s) => {
+          s.z -= speed;
+          if (s.z <= 0) s.z = canvas.width;
+          let sx = s.x / (s.z / canvas.width);
+          let sy = s.y / (s.z / canvas.width);
+          ctx.fillStyle = `rgba(0, 243, 255, ${1 - s.z / canvas.width})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (1 - s.z / canvas.width) * 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // 2. رسم الشبكة العصبية
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.fillStyle = "rgba(188, 19, 254, 0.5)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+          ctx.fill();
+          let d = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (d < 200) {
+            ctx.strokeStyle = `rgba(0, 243, 255, ${1 - d / 200})`;
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        });
+
+        drawNumbers(); // تشغيل رسم الأرقام فوق الخلفية
+        requestAnimationFrame(draw);
+      }
+
+      window.onmousemove = (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        const scanner = document.getElementById("cursor-scanner");
+        scanner.style.left = e.clientX - 22 + "px";
+        scanner.style.top = e.clientY - 22 + "px";
+
+        const card = document.getElementById("card");
+        let dx = (window.innerWidth / 2 - e.pageX) / 20;
+        let dy = (window.innerHeight / 2 - e.pageY) / 20;
+        card.style.transform = `rotateY(${-dx}deg) rotateX(${dy}deg)`;
+        speed = 2 + (Math.abs(dx) + Math.abs(dy)) / 5;
+      };
+
+      const DB = {
+        eng_rania: { pass: "rania2010", url: "rania.html" },
+        eng_mai: { pass: "mai2010", url: "mai.html" },
+        dr_little_shahad: { pass: "shahad2010", url: "little_shahad.html" },
+        dr_shahad: { pass: "shahad2010", url: "dr_shahad.html" },
+        dr_yumna: { pass: "yumna2010", url: "yumna.html" },
+        dev_nour: { pass: "nour2010", url: "nour.html" },
+        teacher_aya: { pass: "aya2010", url: "aya.html" },
+        eng_jana: { pass: "jana2010", url: "jana.html" },
+      };
+
+      document
+        .getElementById("ultimateForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const u = document.getElementById("uid").value.trim();
+          const p = document.getElementById("pass").value;
+          if (DB[u] && DB[u].pass === p) {
+            document.getElementById("flash").style.display = "block";
+            speed = 80; // عند الدخول، سرعة الأرقام والنجوم هتنفجر
+            setTimeout(() => (window.location.href = DB[u].url), 1000);
+          } else {
+            document.getElementById("error").style.display = "block";
+            document
+              .getElementById("card")
+              .animate(
+                [
+                  {
+                    transform: "translateX(-10px)",
+                    filter: "hue-rotate(180deg)",
+                  },
+                  { transform: "translateX(10px)" },
+                  { transform: "translateX(0)" },
+                ],
+                { duration: 100, iterations: 5 }
+              );
+          }
+        });
+
+      setInterval(() => {
+        document.getElementById(
+          "stream1"
+        ).innerHTML = `CORE_TEMP: 32°C<br>ID: ${Math.random()
+          .toString(16)
+          .slice(2, 8)}`;
+        document.getElementById(
+          "stream2"
+        ).innerHTML = `SEC_PROTOCOL: ACTIVE<br>PACKETS: ${Math.floor(
+          Math.random() * 1000
+        )}`;
+      }, 100);
+
+      window.onresize = init;
+      init();
+      draw();
+    </script>
+  </body>
+</html>
